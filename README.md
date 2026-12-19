@@ -1,178 +1,136 @@
 # MOMENTUM
 
-Local movement tracking. One opponent. No strangers, no leaderboards, no cloud.
+Movement tracker for Android and Wear OS. Daily forecast from a model of the own history, live gap tracking, spoken callouts. Offline, no account, no telemetry. MIT.
 
-MOMENTUM records your runs, rides, walks and rolls and puts a single adversary against them: a model of you, built from your own history, that predicts what you will do today and gets sharper every time it is right. You are an asset. It is your proposed replacement. A fictional corporate division keeps score between you, and every session is a round you either take or lose.
+Version 0.26.0 · Android, Wear OS · MIT · active
 
-For people who train alone and are done with generic missions, badges and leaderboards full of strangers. There is no scheduling, no waiting on anyone else, no social feed — only a standing you hold or lose, and an opponent that reads your data back to you.
+## Download
 
----
+https://github.com/eVersor-HN/MOMENTUM/releases/download/v0.26.0/MOMENTUM-0.26.0.apk
 
-## Status & license
+Watch app (optional, install on the watch): https://github.com/eVersor-HN/MOMENTUM/releases/download/v0.26.0/MOMENTUM-0.26.0-wear.apk
 
-Open-source software, licensed under the MIT License. Full terms in [LICENSE](LICENSE).
+1. Download the APK.
+2. Verify the hash (see Verify).
+3. Allow installation from the browser or file manager if Android asks.
+4. Open the app, enrol, choose activity and opponent.
 
-Android. In active development toward v1.0. Runs on a physical device today.
+0.26.0 installs as a new app (renamed from GAIT). It does not replace an existing GAIT install and starts without history.
 
----
-
-## Support the project
-
-- Ko-fi: https://ko-fi.com/eversorhn
-- PayPal: https://paypal.me/FAMarco
-- Bitcoin: `bc1qv92c3eyeqvhgfnez7spfd7v2aytkhpshsl65yv`
-
-> You have spent this whole page being told you are replaceable.
-> The one person who never tried to replace you is the one who built this.
-
----
-
-## Local first, private by design
-
-Everything MOMENTUM knows about you stays on your phone.
-
-- No account. No sign-up. No profile on anyone's server.
-- No telemetry, no analytics, no crash reporting.
-- No cloud sync, no backend, no upload of routes, sessions or standings.
-- The division, its roster and its rankings are simulated on your device. There are no other players and no network behind them.
-- Erase all data from Settings removes it permanently. Uninstalling removes it with the app.
-
-The app can read exercise history from Health Connect if — and only if — you grant it. That read is one-way: MOMENTUM never writes back.
-
----
-
-## Official source
-
-Author / copyright: **© 2026 eVersor-HN**.
-This is the **official** distribution repository — get MOMENTUM only from here:
-**https://github.com/eVersor-HN/MOMENTUM**
-
-Binaries published anywhere else are not ours.
-
----
-
-## Download & install
-
-1. Download the APK from the [Releases](https://github.com/eVersor-HN/MOMENTUM/releases) page.
-2. Verify the SHA-256 against the hash listed in that release.
-3. Install it on your phone (allow installation from your browser or file manager when prompted).
-4. Open the app, enrol, and pick your activity and opponent. Nothing else needs configuring.
-
-`momentum-…-release.apk` is the app. `momentum-wear-…apk` is the optional watch app — install it on the watch, not the phone. `momentum-simdemo-…apk` is a small standalone preview with no real data, no permissions and no database: install it to look, not to train.
-
----
-
-## Verify authenticity — SHA-256
-
-Every published asset carries its SHA-256 hash in the release that contains it. Filename and hash must match exactly.
-
-Windows:
+## Verify
 
 ```
-certutil -hashfile momentum-vX.Y.Z-release.apk SHA256
+MOMENTUM-0.26.0.apk
+9df4a3d2806cf07f816a338398ce3d51c0b2dc79416bf3767c8c6f5a9ef36d4f
+
+MOMENTUM-0.26.0-wear.apk
+d5b81166da1322715d702d3b55388b2281293fbc1b960db7ed34ae446e05b59c
 ```
 
-Linux / macOS:
-
 ```
-sha256sum momentum-vX.Y.Z-release.apk
+Windows: Get-FileHash .\MOMENTUM-0.26.0.apk -Algorithm SHA256
+Linux:   sha256sum MOMENTUM-0.26.0.apk
+macOS:   shasum -a 256 MOMENTUM-0.26.0.apk
 ```
 
-If a hash does not match, delete the file.
-
----
+The hash must match. Reference: release notes and SHA256SUMS.txt.
 
 ## Features
 
-**CONTROL**
-- Runs entirely on your phone. No account, no cloud, no other people.
-- Multiple enrolments side by side — each with its own activity, opponent, standing and settings.
+### Opponent
+- A model of the user, built from the own session history, forecasts each session and stakes points on the forecast.
+- Two opponents: a rival model, or a horde that closes in from behind.
+- The rival trains on skipped days and shares those sessions live.
+- Doubling the stake of a round is possible.
+- The opponent communicates only through forecast, score and distance; no scripted messages.
+- Intensity adjustable, including off. At the highest level the tone is openly demeaning.
+
+### Division
+- About 1000 simulated assets with own working patterns (day, night, rotating shifts, part-time, studies, retirement), ranked daily.
+- Every quarter the bottom of the division is cut; a cut ends the enrolment.
+- Several enrolments side by side, each with own activity, opponent, standing and settings.
+
+### Sessions
 - 25 activities on foot, on wheels, on water, on snow and on gym machines, adaptive ones included.
-- Two opponents: a named rival model of you, or a horde that closes on you from behind.
-- Sound, spoken readout and vibration are three separate switches. Intensity is yours to set.
+- Outdoor sessions verified by GPS; indoor sessions timed with self-reported distance and marked as such.
+- Before: forecast for today. During: gap, race bar, pace needed to win. After: forecast against result.
+- Spoken readout at kilometre marks and lead changes.
+- Vibration: tick per kilometre, knock at lead change, pulse as the horde closes.
+- Sound, speech and vibration are separate switches.
+- Analysis page with the next target.
 
-**WORKFLOW**
-- Open the app, land on your standing, start from the button at the top.
-- Outdoor sessions are GPS-verified; indoor sessions are timed with a self-reported distance and stay marked as such.
-- Before the session: what your opponent predicts you will do today. During: where you stand, right now, and the pace that still wins the round. After: forecast against reality, and what it cost or gained you.
-- An analysis page that answers one question — what do I do next, and by how much.
-- Import your recent exercise history from Health Connect so the first forecasts have something to stand on.
+### Sensors
+- Heart rate from any standard Bluetooth heart-rate monitor.
+- Climb from the barometer, resolving a single flight of stairs.
+- Cadence from the step counter, also on a treadmill.
+- Effort scaled to the heart-rate range of recent sessions.
 
-**PRESSURE**
-- A division of roughly a thousand simulated assets, each with a working life of its own — day shifts, nights, rotating crews, part-time, studies, retirement — ranked against you every day.
-- Your opponent trains on the days you skip, and shares those sessions live the way a training partner would.
-- Your opponent stakes points on its own prediction. You can double the round.
-- Nothing talks at you. The opponent is its forecast, the score and the distance — no scripted lines, no taunts, no messages.
-- The live figures read aloud at kilometre marks and lead changes, and felt through the pocket: a tick every kilometre, a knock at every lead change, a pulse that tightens as the horde closes.
-- Every quarter the bottom of the division is cut. If that is you, the enrolment ends and you start again.
+### Integration
+- Lock-screen card with gap, pace needed and projected finish.
+- Home-screen widget with rank, standing and days to the next cut.
+- Quick-settings tile to start a session.
+- Watch app: gap, distance, pace and heart rate during a session; rank between sessions.
+- Health Connect: import of recent exercise history; optional write-back of sessions.
 
-**ON EVERY SURFACE**
-- A lock-screen card with the gap, the pace that still wins the round and your projected finish — no unlocking.
-- A home-screen widget with your rank, the standing and the days to the next cull.
-- A quick-settings tile that starts a session from anywhere.
-- A watch app showing the gap while you run and your rank when you are not.
-- Heart rate from any standard Bluetooth monitor, and sessions written back to Health Connect if you want them there.
-- The instruments the phone already has: the barometer for climb that resolves a single flight of stairs, and the step counter for cadence — which still works on a treadmill.
+## Requirements
 
-**PRIVACY**
-- Your routes, times and standings never leave the device.
-- Notifications can be silenced at the source without losing the messages themselves.
+- Android 8.0 (API 26) or newer.
+- GPS for outdoor sessions.
+- About 50 MB storage, growing with session history.
+- Optional: text-to-speech engine, Health Connect, Bluetooth heart-rate monitor, barometer and step counter, Wear OS 3 or newer.
 
----
+## Privacy
 
-## Build from source
+- Network: none. The app has no internet permission.
+- Permissions:
+  - Location (fine, coarse) — outdoor sessions, foreground only. Background location is not requested. Indoor sessions need no location.
+  - Foreground service (location, health) — recording while the screen is off.
+  - Bluetooth — find and read a heart-rate monitor, only while pairing or recording.
+  - High sampling rate sensors — barometer and step counter.
+  - Notifications — optional; session card and messages.
+  - Vibration — pocket feedback.
+  - Quick-settings tile — start a session.
+  - Health Connect (read and write exercise and distance) — optional; only for the trained activity types.
+- Storage: sessions, routes and standings in a local database, protected by device encryption only.
+- Erase all data in Settings deletes everything; uninstalling removes it with the app.
+- No account, no telemetry, no analytics, no crash reporting.
 
-Requirements:
+## Limitations
 
-- Windows, Linux or macOS
-- JDK 17
-- Android SDK, platform 35
+- Not a medical device. Targets are arithmetic on own past sessions. Distance, pace, elevation and heart rate are approximate.
+- The division and its roster are simulated; there are no other players.
+- Anyone with access to the unlocked phone can reach app data.
+- 0.26.0 cannot take over data from a GAIT install.
 
-Commands:
+## Build
+
+Requirements: JDK 17, Android SDK platform 35.
 
 ```
-./gradlew :app:assembleDebug        # installable debug build
+./gradlew :app:assembleDebug        # debug build, installs alongside release
 ./gradlew :app:testDebugUnitTest    # unit tests
-./gradlew :app:assembleRelease      # shrunk release build
-./gradlew :wear:assembleRelease     # the watch app
+./gradlew :app:assembleRelease      # release build (shrunk)
+./gradlew :wear:assembleRelease     # watch app
+./gradlew :simdemo:assembleRelease  # standalone preview without data or permissions
 ```
 
-Output lands in `app/build/outputs/apk/`. Debug builds install alongside a release build. Release signing is optional and read from an untracked `keystore.properties`; `keystore.properties.example` shows the format. Without it, the release build is unsigned.
+Output: `app/build/outputs/apk/`. Release signing reads an untracked `keystore.properties` (format in `keystore.properties.example`); without it the release build is unsigned.
 
----
+## Architecture
 
-## Security & privacy notes
-
-- **Location.** Outdoor tracking requires foreground location access and runs as a visible foreground service. Background location is never requested. Indoor tracking asks for no location permission at all.
-- **Notifications.** Optional. Denying them costs you the shade messages, nothing else.
-- **Health Connect.** Optional, read-only, and only for the activity types you are training. Nothing is written back.
-- **Network.** The app requests no internet permission and makes no network calls.
-- **Storage.** Sessions, routes, messages and standings live in a local database on the device. MOMENTUM does not encrypt that database beyond the platform's own device encryption; anyone with unlocked access to the phone can reach app data through normal means.
-- **Not a medical device.** MOMENTUM gives no medical, diagnostic or training advice; its targets are arithmetic on your own past sessions. Distances, paces, elevations and heart rate are approximate. The app states this on first launch and will not start until you have read it.
-- **Bluetooth.** Used only to find and read a heart-rate monitor, and only while you are pairing or recording. Nothing is scanned for location.
-- **Tone.** The opponent is designed to be blunt and, at its harshest, openly demeaning. Intensity is adjustable, including off.
-
----
-
-## System requirements
-
-- Android 8.0 (API 26) or newer
-- GPS for outdoor tracking (indoor works without it)
-- Roughly 50 MB of storage, growing slowly with session history
-- Text-to-speech engine on the device for spoken callouts (optional)
-- Health Connect installed, to import or write back sessions (optional)
-- A Bluetooth heart-rate monitor, for heart rate (optional)
-- A barometer and a step counter, for climb and cadence (optional; most phones have both)
-- Wear OS 3 or newer, for the watch app (optional)
-
----
+- `app/` — phone app, package `dev.eversorhn.momentum`:
+  - `tracking/`, `sensors/` — session recording, GPS, barometer, step counter, heart rate
+  - `domain/` — forecast, opponent, division simulation
+  - `data/` — Room database
+  - `health/` — Health Connect import and write-back
+  - `audio/`, `notification/`, `widget/`, `wear/`, `work/` — callouts, notifications, widget, watch link, background jobs
+  - `ui/` — Jetpack Compose
+- `wear/` — watch app; displays data sent by the phone, computes nothing.
+- `simdemo/` — standalone preview app.
+- `docs/` — concept, forecasting, voice, notifications, privacy policy.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See LICENSE. Third-party components: THIRD_PARTY_NOTICES.md.
 
----
-
-## Third-party notices
-
-MOMENTUM is built on the Android platform and open-source components published by Google and JetBrains under the Apache License 2.0, and uses the Google Play services location APIs under their own terms. Those licenses continue to apply to those components.
+Support: Ko-fi ko-fi.com/eversorhn · PayPal paypal.me/FAMarco · Bitcoin bc1qv92c3eyeqvhgfnez7spfd7v2aytkhpshsl65yv

@@ -17,3 +17,10 @@ app/build/
 captures/
 .cxx/
 
+
+# Never in the repository
+.claude/
+CLAUDE.md
+AGENTS.md
+.env
+*demo*.html

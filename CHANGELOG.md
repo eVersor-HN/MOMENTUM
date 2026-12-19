@@ -1,336 +1,415 @@
-# What's New in MOMENTUM
-
-Built forward. Tracked clearly. Newest first.
-
----
+# Changelog
 
 ## 0.26.0 — 2026-08-26
 
-The app is called MOMENTUM.
-
-- **New name, same app.** GAIT named the walk; MOMENTUM names what the app is actually about — what you keep going, and what you lose when you stop. Nothing about how it works has changed.
-- **This one installs fresh.** The rename changes the app's identity on the phone, so MOMENTUM does not replace an existing GAIT install and starts with no history. Keep the old app until you have exported anything you want to keep, then uninstall it.
+### Changed
+- App renamed from GAIT to MOMENTUM; it installs as a new app and does not replace an existing GAIT install.
+- New install starts with no history; export data from the old app before uninstalling it.
 
 ## 0.25.2 — 2026-08-24
 
-- Settings no longer offers to swap the opponent halfway through. An enrolment is one activity, one opponent and one standing; swapping made the same score mean two different things. Want the other opponent? Enrol again — they run side by side.
+### Removed
+- Option in Settings to swap the opponent of an existing enrolment; a second enrolment with the other opponent runs side by side.
 
 ## 0.25.1 — 2026-08-24
 
-- About names the person who built it.
-- Dropped the compass reading: it decided nothing and the phone in a pocket already points the way you do.
+### Changed
+- About page names the developer.
+
+### Removed
+- Compass reading.
 
 ## 0.25.0 — 2026-08-24
 
-The session screen becomes an instrument panel, and the phone's own sensors join in.
+### Added
+- Race bar under the gap: forecast distance covered, model position on the same scale, and distance remaining.
+- Horde display with range rings and a dot that closes in and pulses faster as it nears.
+- Split bars comparing each user kilometre with the model's, longest bar for the slowest.
+- Climb from the barometer, resolving a single flight of stairs.
+- Cadence in steps per minute from the phone's step counter, also on a treadmill.
+- Effort as a five-segment bar scaled to the heart-rate range of recent sessions, without age formulas or personal data.
+- Screen stays awake during a session.
+- About page in Settings with description, developer, licence, version, and links to source and support.
 
-- **The gap moves instead of jumping.** The number that says where you stand slides to its new value and fades between colours, so a session reads as something happening rather than a screen that refreshes.
-- **A race bar under it**: how much of the forecast distance is behind you, where the model is on the same scale, and what is left — one glance instead of arithmetic across two tiles.
-- **The horde is drawn, not just counted.** Range rings with a dot closing on you, beating harder the nearer it gets.
-- **Splits are bars.** Your kilometre over theirs, longest bar the slowest — visible instead of read.
-- **Climb from the barometer**, which resolves a single flight of stairs where GPS altitude cannot.
-- **Cadence** from the phone's own step counter: steps a minute, the one running figure pace cannot give you, and the only one that still works on a treadmill.
-- **Effort** as a five-segment bar scaled to the heart-rate range you have actually shown in recent sessions — no formula about your age, no personal data asked for.
-- **The screen stays awake** while a session is on it.
-- **An About page** in Settings: what MOMENTUM is, who built it, the licence, the version, and links to the source and to supporting it.
-- Fixed: a bad GPS fix could add kilometres nobody ran. A step implying a speed no tracked activity reaches is now discarded.
-- Fixed: heart rate only appeared on hiking and cycling sessions.
+### Changed
+- Gap figure animates to its new value and fades between colours instead of jumping.
+
+### Fixed
+- Bad GPS fixes no longer add distance; steps implying a speed no tracked activity reaches are discarded.
+- Heart rate now appears for all activities, not only hiking and cycling.
 
 ## 0.24.0 — 2026-08-24
 
-- **MOMENTUM on the wrist.** A watch app shows the two figures worth a glance: while a session runs, the gap to your opponent with your distance, pace and heart rate underneath; between sessions, your rank and where the ledger stands. The watch computes nothing — the phone sends it, so the two halves can never disagree — and it says so plainly when the phone is out of reach.
-- **Sound and vibration are separate switches.** The spoken readout, the session sound and the pocket feedback can each be turned off on their own.
+### Added
+- Wear OS app showing gap, distance, pace and heart rate during a session, and rank and ledger between sessions.
+- Watch app displays phone data only, computes nothing, and shows when the phone is out of reach.
+
+### Changed
+- Spoken readout, session sound and vibration feedback have separate switches.
 
 ## 0.23.0 — 2026-08-24
 
-- **Heart rate from a strap or watch.** Pair any Bluetooth monitor that speaks the standard heart-rate service — no vendor app, no account — and the session carries what it cost you, not only how fast you went: live on the track screen and the lock-screen card, average and peak on the debrief. Read during a session only, and never sent anywhere.
+### Added
+- Heart rate from any Bluetooth monitor using the standard Heart Rate Service, without vendor app or account.
+- Heart rate shown live on the track screen and lock-screen card, with average and peak in the debrief; read during sessions only and never sent.
 
 ## 0.22.0 — 2026-08-24
 
-The session reaches you without the screen, and the app reaches the rest of the phone.
-
-- **A notice you have to read once.** On first launch MOMENTUM says what it is, what it is not, and that your safety comes before any number it shows you. Accepting continues; declining closes the app. It stays available under Briefing.
-- **Pocket feedback.** A tick at every kilometre, a double knock when the lead changes, and — in horde mode — a pulse that tightens as they close: from a slow knock at four hundred metres to almost continuous when they are on you. No screen, no headphones, no words. Switchable in Settings.
-- **The horde, heard.** With headphones a low growl comes from behind and to one side, louder and more often the less ground is left. It is generated on the spot rather than played from a file, so it never repeats itself.
-- **A home-screen widget.** Your rank, the standing against your opponent and the days to the next cull, updated through the day without opening anything.
-- **A quick-settings tile.** Two pulls from anywhere and you are on the session screen.
-- **Sessions can be written back to Health Connect**, so what you record here counts in your rings, on your watch and in your other apps. Off until you switch it on, and sessions imported from there are never written back.
+### Added
+- First-launch notice on purpose, limits and safety; declining closes the app, and the notice stays available under Briefing.
+- Vibration feedback: tick per kilometre, double knock on lead change, and horde pulse tightening from 400 m to almost continuous.
+- Spatial horde growl in headphones, louder and more frequent as distance shrinks, generated at runtime.
+- Home-screen widget with rank, standing against the opponent and days to the next cull.
+- Quick-settings tile that opens the session screen.
+- Optional write-back of sessions to Health Connect, off by default; sessions imported from Health Connect are never written back.
 
 ## 0.21.1 — 2026-08-24
 
-- Tiles whose one-line caption had to be cut short can be tapped for the sentence behind it — the asset file explains level, steadiness and grit where they stand.
+### Added
+- Tiles with truncated captions open the full explanation on tap.
 
 ## 0.21.0 — 2026-08-24
 
-Everyone on the board now has a life outside it, and the board itself opens all the way up.
+### Added
+- 18 working-time patterns for simulated assets, including office, shift, part-time, on-call, seasonal and non-employed schedules.
+- Work pattern determines each asset's training days and times; rotating crews train early afternoon during night-shift fortnights.
+- Opponent session card in the notification shade with distance, pace and finish countdown, on its own silent channel.
 
-- **Eighteen ways to have a week.** Every asset is on a real working-time pattern — nine to five, flexitime, hybrid, a compressed four-day week, part-time mornings or afternoons, early, late and night shifts, rotating twelve-hour crews on a 28-day cycle, split shifts, on call, seasonal blocks — plus the people not on a payroll: students, parents at home, the retired, the between-jobs. The pattern decides which days they work and what time they can train, so results land across the whole clock instead of clustering. Rotating crews shift to the early afternoon during their night fortnight and rest on those nights.
-- **The whole division scrolls.** The table on the standing page runs from first place to last inside its own frame — only the rows on screen are built, so a thousand-odd places cost no more than a screenful. The cull zone sits on red ground, the podium on light, and the line itself is marked.
-- **Deeper files.** Tapping an asset now shows its long-run level, steadiness and grit, the shape of its week with the working days lit, when its next session lands, and how many sessions a week it does — alongside the standing, the fortnight of history and the tenure it already had.
-- **Your opponent shares its sessions.** When it trains, a card appears in the shade the way a training partner's live share does: how far it is in, its pace, and a countdown to the finish that ticks by itself. It closes with what it did. Silent, on its own channel, off with the rest of the notifications.
+### Changed
+- Division table scrolls from first to last place in its own frame, rendering only visible rows.
+- Division table marks the cull zone in red, the podium in light and the cut line.
+- Asset file shows long-run level, steadiness, grit, weekly pattern, next session time and sessions per week.
 
 ## 0.20.0 — 2026-08-24
 
-A pass over everything the division does on its own, so the board behaves the way the app says it does.
-
-- **Everyone starts last, including them.** New arrivals used to appear in the middle of the table on their first day while you started at the bottom. They now enter provisional, below the floor, and climb toward their real level over their first weeks — the same entry every asset gets, including you.
-- **Days away move the board.** The model trains on the days you skip; until now it said so but nothing changed. Missing days now cost you index and hand it to the model, from the second day onward and capped, so a holiday costs ground but never the whole board. Your row falls the day it happens.
-- **Forecasts respect distance.** A pace is only meaningful for the distance it was run at. With a mixed history — short fast sessions and long slow ones — the forecast used to land on a pace nobody had run. Every past session is now projected onto the forecast distance before it counts, using the endurance power law that race predictors are built on.
-- The containment record keeps the most recent releases rather than growing without limit.
+### Changed
+- New assets enter provisional below the floor and climb toward their real level over their first weeks, like the user.
+- Missed training days from the second day on cost index and transfer it to the model, capped per absence.
+- Forecasts project every past session onto the forecast distance with an endurance power law before use.
+- Containment record keeps only the most recent releases.
 
 ## 0.19.7 — 2026-08-24
 
-- The board no longer folds. All fifteen places are simply there, every time — the collapse control is gone.
+### Removed
+- Collapse control on the board; all 15 places always show.
 
 ## 0.19.6 — 2026-08-24
 
-- **The board leads the standing page.** The division table sits at the top, open at all fifteen places instead of folded to five, with GO directly beneath it — the ranking you are being measured against, then the button that changes it. Your own numbers follow underneath.
+### Changed
+- Division table opens the standing page with all 15 places, followed by GO and the user's figures.
 
 ## 0.19.5 — 2026-08-24
 
-- The two session modes now read the same way: **Outdoor · GPS** and **Indoor · timed** — both name how the session is verified, not what you are standing on. The machine's name moved to where you actually read a number off it: the distance prompt when you stop.
+### Changed
+- Session modes renamed to "Outdoor · GPS" and "Indoor · timed".
+- Machine name appears in the distance prompt at session end.
 
 ## 0.19.4 — 2026-08-24
 
-- Loading or removing demo data updates the numbers in Settings straight away instead of showing the old ones until you leave the screen.
+### Fixed
+- Settings figures update immediately after loading or removing demo data.
 
 ## 0.19.3 — 2026-08-23
 
-- **Nothing you typed is thrown away in silence.** Leaving a half-filled enrolment, or the manual session form with figures in it, now asks first — keep editing, or discard.
-- The leave-the-app prompt is the same console dialog as every other confirmation; the last stock system dialog is gone.
+### Added
+- Leaving a half-filled enrolment or manual session form asks to keep editing or discard.
+
+### Changed
+- Leave-app prompt uses the console dialog; no stock system dialogs remain.
 
 ## 0.19.2 — 2026-08-23
 
-- **Demo data can be taken back out.** Loading it records exactly what it wrote; "Remove demo data" deletes those sample sessions and restores the numbers it overwrote. Anything you recorded yourself is untouched, so you no longer have to erase everything to get rid of the samples.
+### Added
+- "Remove demo data" deletes sample sessions and restores overwritten values, leaving user-recorded data untouched.
 
 ## 0.19.1 — 2026-08-23
 
-- **One way into settings.** They belong to the enrolment you are inside and are reached from the header on every one of its pages — the three separate entry points are gone. The enrolment list offers only what a list should: open one, add one, remove one.
-- "Rest days" is called Availability everywhere now, matching the screen it opens.
+### Changed
+- Settings open from the header on every enrolment page, replacing three separate entry points.
+- Enrolment list offers only open, add and remove.
+- "Rest days" renamed to "Availability" throughout.
 
 ## 0.19.0 — 2026-08-23
 
-The opponent trains while you don't, the lock screen carries the whole session, and the voice moves out of the app.
+### Added
+- Model completes its own session at the predicted pace on skipped regular training days, reported on the standing page.
+- Daily notification with ranks, places between, movement, score and near cull deadline, replacing the previous day's report.
 
-- **The model keeps its own schedule.** On the days you skip that you would normally train, it completes its own session at the pace it predicted for you. The standing page and the daily notice report what it covered while you were away — the horde reports the ground it took.
-- **A daily close in the notification shade.** Once a day, in figures: where you and your opponent rank, how many places are between you, which way both moved, the score, and the cull deadline when it is near. Today's report replaces yesterday's instead of stacking up.
-- **The lock-screen card now carries the session.** Time and distance, your pace against the model's and the gap between you — or the horde's separation and how fast it is closing — plus the pace that still takes the round and your projected finish against its own. Readable without unlocking, refreshed continuously.
-- **The spoken readout moved into the session itself**, so it keeps talking with the screen off and the app closed. It opens with what is riding and the pace to hold, calls every kilometre with the gap and the number to hold, announces every lead change, warns immediately when the horde comes inside 50 metres, and reads a closing summary when you stop.
-- **Activities are grouped** in the enrolment form — on foot, wheels, water, snow, machines — one group open at a time, so 25 choices fit on a screen instead of scrolling past all of them.
-- **Your enrolment list is a list again**: tapping a card opens it, and settings and delete live one tap deeper, so a mis-tap can never delete an enrolment.
-- **One start, not two.** Choosing indoor or outdoor and pressing START now begins the session; what used to be a second confirmation is a proper waiting state that tells you it is looking for your position.
-- **Every screen reads in the activity's own unit.** Cycling and the other wheeled activities no longer show min/km in the pre-session tiles, the duel target or the live divergence line.
-- The app icon is monochrome throughout — the accent is gone.
+### Changed
+- Lock-screen card shows time, distance, pace against the model, gap or horde separation, required pace and projected finish.
+- Spoken readout runs in the session service and continues with screen off and app closed.
+- Spoken readout covers stakes, pace to hold, each kilometre, lead changes, horde inside 50 m and a closing summary.
+- Activities in the enrolment form are grouped (foot, wheels, water, snow, machines), one group open at a time.
+- Tapping an enrolment card opens it; settings and delete are one level deeper.
+- START begins the session directly, followed by a waiting state while acquiring position.
+- App icon is fully monochrome.
+
+### Fixed
+- Wheeled activities no longer show min/km in pre-session tiles, duel target or live divergence line.
 
 ## 0.18.0 — 2026-08-23
 
-The opponent stops talking. Sixteen new activities, and a bar that shows exactly how far the model is from predicting you.
+### Added
+- Model calibration bar on the forecast page showing sessions until first estimate, scored rounds and full strength.
+- 16 new activities across foot, wheels, water, snow and indoor machines, with adaptive activities grouped by movement type.
+- Sport-specific units: 500 m split for rowing, 100 m pace for swimming, km/h for wheels, min/km otherwise.
 
-- **Nobody speaks any more.** Every scripted line is gone — the personas and their taunts, the division's memos and commendations, the file it kept on you, the horde's sounds, the stake announcements, the idle pings and the closing line after a session. The opponent now communicates through the only things that were ever real: its forecast, the ledger, its row on the board, and the distance between you.
-- **A session closes on a number** instead of a remark: how far ahead of or behind the forecast you finished.
-- **Model calibration on the forecast page.** A staged bar showing where the opponent stands: how many sessions until it makes its first estimate, until points ride on a round, and until it is at full strength — so a new enrolment can see what is still missing.
-- **Sixteen new activities**, grouped by how you move: guided run and Nordic walking on foot; racing chair, inline skating, skateboard and kick scooter on wheels; rowing, adaptive rowing, kayak, para-canoe and swimming on water; cross-country skiing and sit-ski on snow; rowing ergometer, bike ergometer, elliptical and stair climber indoors. Adaptive activities sit with the movement they belong to, not in a category of their own.
-- **Units that match the sport.** Rowing reads as a 500 m split, swimming as a 100 m pace, wheels in km/h, everything else in min/km.
-- **Gym machines only offer the timed mode** — there is no outdoor ergometer.
-- The live feed during a session reads the gap, the mark and the direction. The spoken readout does the same aloud, for when the phone is in a pocket.
+### Changed
+- Session ends with the distance ahead of or behind the forecast.
+- Gym machines offer only the timed mode.
+- Live feed and spoken readout report gap, mark and direction.
+
+### Removed
+- All scripted lines: personas, taunts, memos, commendations, asset file, horde sounds, stake announcements, idle pings and closing lines.
 
 ## 0.17.1 — 2026-08-23
 
-- Back behaves the way you expect: inside an enrolment it steps up to your list, and only from there does the app ask whether to leave.
-- The horde now has a voice of its own — deep, slow and physical, instead of the division's cool synthetic one. It growls what it means rather than reading it out.
-- The live track breathes with the round: both markers pulse on a shared beat that tightens the closer your opponent gets.
+### Added
+- Pulsing markers on the live track, beating faster as the opponent closes.
+
+### Changed
+- Back navigates from an enrolment to the list; only the list asks before leaving the app.
+- Horde voice is deep and slow instead of the division's synthetic voice.
 
 ## 0.17.0 — 2026-08-23
 
-The restructure: your enrolments first, two opponents that stop borrowing each other's language, a monochrome console, and a page that tells you what to do next.
+### Added
+- Enrolments: each combines activity, opponent, standing, history, settings and messages; existing data is migrated.
+- Analysis page with prioritised instructions, targets and supporting evidence.
+- Horde front page with containment display, separation in metres and signal log.
+- Closing line after each session, scaled to the margin against the forecast.
+- Briefing page collecting all explanations.
+- Live screen shows the pace required to win the round.
 
-- **Enrolments.** The app opens on your list. Each entry is an activity, an opponent, a standing and its own history, settings and messages. Open one, add one, delete one — nothing else is touched. Everything you had before is carried over.
-- **One enrolment form** instead of a four-step wizard: activity, opponent, identity, name — one action at the end.
-- **Analysis page.** Your instructions, ordered by urgency, each with the number to hit and the evidence behind it: today's target pace, the distance that makes it count, the review deadline, how many rounds clear the cut line, which weekday is costing you, and when predictability rather than speed is the problem.
-- **The horde gets its own front page** — a containment display that tightens as they close, separation in metres, and a signal log. No board, no ticker, no forecast talk, no sentences.
-- **GO** sits at the top of the first page. The session starts where you land.
-- **A closing line after every session**, scaled to how far you beat or missed the forecast. Win big and your rival goes quiet; fall behind and it gets colder. The horde only gets louder, or further away.
-- **Briefing** collects every explanation the working screens used to carry, so the screens themselves stay clean.
-- Monochrome throughout — black, white and grey with exactly three signals: one for you, one for danger, one for a confirmed win.
-- New app icon: a flat monochrome mark with a single accent.
-- Indoor sessions no longer start by themselves — choosing a mode selects it, START starts it.
-- The live screen now shows the number that decides the round: the pace you have to hold from here.
-- Settings belong to the enrolment they came from.
+### Changed
+- App opens on the enrolment list.
+- Single enrolment form replaces the four-step wizard.
+- GO sits at the top of the first page.
+- Monochrome theme with three signal colours: user, danger, confirmed win.
+- New flat monochrome app icon with one accent.
+- Settings belong to their enrolment.
+
+### Fixed
+- Indoor sessions no longer start on mode selection; START starts them.
 
 ## 0.16.1 — 2026-08-22
 
-- **Load demo data** in one tap: six weeks of sample history, a filled message channel and a lived-in profile, so every screen can be seen with something in it. Erase removes it again.
+### Added
+- One-tap demo data with six weeks of history, messages and profile; erase removes it.
 
 ## 0.16.0 — 2026-08-22
 
-- **Substitution review with a deadline.** When your model gets close enough to predicting you, a seven-day review opens and counts down in the open. Let it lapse and the model is ratified a generation stronger. Beat it in a duel, or drift back out of range, and the review closes.
-- **Import from Health Connect.** Bring in the last 30 days of exercise for your activity so the first forecasts have real ground under them. Read-only, duplicate-safe, and never scored as rounds after the fact.
-- **The voice gets its timbre.** Spoken lines are shaped into the cool, faintly synthetic character the division is supposed to have — and if anything fails mid-line, the plain voice takes over so commentary never goes missing.
+### Added
+- Seven-day substitution review with visible countdown; on lapse the model advances a generation, a duel win or drift out of range closes it.
+- Import of the last 30 days of exercise from Health Connect, read-only, duplicate-safe and not scored as rounds.
+
+### Changed
+- Spoken lines use a synthetic voice timbre, falling back to the plain voice on failure.
 
 ## 0.15.1 — 2026-08-22
 
-Findings from 30 full runs through the app, fixed.
+### Changed
+- Settings grouped into collapsible sections, with personas as a list with sample lines.
+- Live screen drops a confusing figure and uses shorter labels.
+- Swipe pages indicate the next swipe direction.
+- Standing board fits one screen; containment map takes less space.
+- First debrief explains next steps.
 
-- Settings is organised into sections that fold away, with the personas presented as a readable list and a sample line each — not a wall of chips.
-- The live screen drops a number that was technically right and humanly confusing, and shortens labels so nothing clips.
-- Message cards no longer break long sender names apart, and every swipe page says where to swipe next.
-- The standing board fits one screen again, and the containment map leaves room for the rest of the page.
-- Your first debrief now explains what happens next instead of showing half an empty page.
+### Fixed
+- Message cards no longer break long sender names.
 - Long opponent names no longer break the score strip.
 
 ## 0.15.0 — 2026-08-22
 
-Consistency pass, notifications, lock screen.
+### Added
+- Live lock-screen card with time, distance, pace against opponent, lead and stake.
 
-- **Level rows, real controls.** Buttons keep fixed heights and never wrap, so a row of three always lines up. Tiles in a row match. Everything tappable answers to the touch. Selections animate, yes/no settings are switches, and one console dialog replaces every stock system dialog.
-- **Lock-screen card.** The recording notification became a live instrument: time, distance, your pace against your opponent's, who is ahead and by how much, and what is riding on the round — refreshed continuously, no unlock needed.
-- **Notifications reworked** into three separate channels — your opponent, the division, and tracking — each grouped, each labelled with why it arrived, and all of them silenced at the source by a single mute.
-- Clearer wording on the buttons that commit you to something.
+### Changed
+- Buttons have fixed heights without wrapping, tiles in a row match, and all tappable elements give touch feedback.
+- Selections animate, yes/no settings are switches, and a console dialog replaces stock system dialogs.
+- Notifications split into opponent, division and tracking channels, grouped, labelled, and silenced by one mute.
+- Clearer labels on committing buttons.
 
 ## 0.14.0 — 2026-08-21
 
-The dimensions beyond speed — the part that makes cycling, hiking and motor-assisted activities real.
+### Added
+- Outdoor sessions store track, climb and per-kilometre splits.
+- New routes and steadier kilometres count toward winning a round.
+- Motor-assisted activities are judged on new routes or steadiness, not speed.
+- Climb for hiking and cycling in forecast, live screen and debrief.
+- Indoor countdown to the opponent's finish.
 
-- **Routes are kept.** Every outdoor session stores its track, its climb and its per-kilometre splits.
-- **New ground counts.** A route you have not run before is measured against everything you have, and steadiness is measured against how even your kilometres usually are.
-- **Motor-assisted activities are judged fairly.** On an e-scooter or e-bike the round goes to a genuinely new route or a steadier ride — speed does not decide it, and the app says so up front.
-- **Hiking and cycling get climb** on the forecast, live and in the debrief.
-- **Indoor gets its own instrument:** your opponent's finish counting down, and the moment it passes, the distance decides.
-- Wheeled activities read in km/h everywhere, and the indoor prompt asks for what your machine actually shows.
+### Changed
+- Wheeled activities show km/h everywhere; indoor prompt asks for the machine's displayed value.
 
 ## 0.13.0 — 2026-08-21
 
-A pass through every activity, as a multi-sport user would use it.
-
-- **The board fits one screen.** You and your opponent are two identically built rows — same information, same shape, no clutter on either.
-- **Every activity reads in its own units**, on every screen, in every line your opponent says.
-- **Fewer taps before a session.** The pre-session screen shows your opponent's number for today and starts the session on tap.
-- Your standing and score strip appear immediately after a fresh setup, and the notification prompt comes on the first screen rather than behind it.
+### Changed
+- Board fits one screen, with identical rows for user and opponent.
+- Every activity uses its own units on all screens and in opponent lines.
+- Pre-session screen shows the opponent's target and starts the session on tap.
+- Standing and score strip appear right after setup; notification prompt appears on the first screen.
 
 ## 0.12.2 — 2026-08-21
 
-- **The ticker is a real ticker.** It scrolls at a constant speed, never pauses, never jumps when the news updates, and always carries something: today's movers, the next cut, reviews, hires, decommissions and open stakes.
-- More breathing room between the fixed bars at the top of every screen.
+### Changed
+- Ticker scrolls at constant speed without pauses or jumps and always shows movers, cut, reviews, hires, decommissions or stakes.
+- More spacing between the fixed top bars.
 
 ## 0.12.1 — 2026-08-21
 
-- **Less scrolling, less squeeze.** The header is three tight rows. The board shows the top five and unfolds to fifteen on a tap. The forecast folds its memo and its panels down to what you need, and the buttons for pages that are a swipe away are gone.
+### Changed
+- Header reduced to three rows.
+- Board shows top five and expands to 15 on tap.
+- Forecast memo and panels fold.
+
+### Removed
+- Buttons for pages reachable by swipe.
 
 ## 0.12.0 — 2026-08-21
 
-- **A spoken commentator.** The division talks during a session: what is riding, where you stand at each kilometre, every lead change, and how far the horde is behind you. It ducks your music for the length of a line, keeps a hard cooldown, and can be switched off in Settings.
+### Added
+- Spoken commentary during a session: stakes, per-kilometre standing, lead changes and horde distance.
+- Commentary ducks music, has a cooldown and can be disabled in Settings.
 
 ## 0.11.0 — 2026-08-21
 
-- **A live screen worth watching.** A gap clock in seconds ahead or behind at your current distance, your projected finish against your opponent's, who the round belongs to right now, and where you would land on the board if it ended here. Kilometre splits build up as you go. In horde mode the clock becomes separation in metres and how fast that is closing.
+### Added
+- Live gap clock in seconds, projected finish against the opponent, current round owner and projected board position.
+- Kilometre splits on the live screen; in horde mode, separation in metres and closing rate.
 
 ## 0.10.0 — 2026-08-21
 
-- **Asset transfer.** Export the division's assessment of you as a readable text block and share it however you like. Anyone else running MOMENTUM can paste it in — your asset then occupies a slot in their division with your traits, climbs there, gets reviewed there, and can be cut there. Imported assets are listed and removable.
+### Added
+- Asset export as a text block that other MOMENTUM users can import as a ranked asset in their division.
+- Imported assets are listed and removable.
 
 ## 0.9.0 — 2026-08-21
 
-- **A new asset starts last.** Enrolment puts you below the floor and every round is worth real ground — the first places come fast, the top takes a long lead. New enrolments see how many protected days they have before the quarterly cut can reach them.
-- Your chosen activity is remembered between launches again.
-- The board is prepared in the background at start, so it is usually ready when the app opens.
+### Added
+- Count of protected days before the quarterly cut for new enrolments.
+
+### Changed
+- New enrolments start below the floor, with large gains early and slower gains at the top.
+- Board is prepared in the background at start.
+
+### Fixed
+- Selected activity is remembered between launches.
 
 ## 0.8.2 — 2026-08-21
 
-- **Live pace reacts to what you are doing now**, measured over the last stretch rather than the whole session, so the callouts and the divergence card react in real time. The debrief still judges the session as a whole.
-- Switching activity no longer resets your time in the company.
-- The forecast is shorter by default — the extra panels fold away until you want them.
+### Changed
+- Live pace uses a recent window instead of the whole session; the debrief still uses the whole session.
+- Forecast panels fold by default.
+
+### Fixed
+- Switching activity no longer resets time in the company.
 
 ## 0.8.1 — 2026-08-21
 
-- **Swipe navigation.** The main screen became a pager: standing, forecast, messages and statistics, with a labelled indicator to tap or swipe between them.
+### Added
+- Swipe pager for standing, forecast, messages and statistics, with a labelled indicator.
 
 ## 0.8.0 — 2026-08-21
 
-The division becomes a place you can be fired from.
+### Added
+- Quarterly cull: daily hires, and the bottom of the division is decommissioned every 90 days.
+- Board shows the cut line; an enrolment below it ends with a termination notice, and new arrivals get 60 protected days.
+- 17 opponent personas with their own voices, including a clone persona.
+- Opponent row on the board.
+- Live board updating at each asset's training time.
+- Dossier on tapping a board row.
+- Rest and vacation calendar; marked days count as unjudged rest.
+- Activity picker with eight activities, each with its own opponent, standing and history.
+- Commendations from the division based on performance.
+- Leave confirmation with option to mute notifications.
 
-- **Quarterly cull.** Head count breathes, new hires arrive daily, and every 90 days the bottom of the division is decommissioned. The board shows the cut line and how far you sit above it. **If you are below it, that enrolment is over** — a termination notice replaces the board, and the only way forward is to enrol again. New arrivals get 60 protected days.
-- **All 17 personas** for your rival, each with its own voice across every situation — including the clone that speaks as if it were you, and intends to be the better copy.
-- **Your opponent has its own row on the board**, standing exactly where the rounds have put it.
-- **The board is live** while you watch it: results land at each asset's own training time, so rows move when that person finishes.
-- **Tap any row for a dossier** — standing, history, what they read as, when their results land, how long they have been here.
-- **Rest & vacation calendar.** A month grid where you can mark days off in advance; when they arrive they are treated as rest — the session still counts, but nothing is judged.
-- **Activity picker** at setup, with eight activities, each keeping its own opponent, standing and history.
-- **Commendations** from the division when the numbers back it — the company's version of a compliment.
-- **Leaving asks first**, and can mute notifications on the way out without silencing the messages themselves.
-- Stakes scale with your lead: the further ahead you are, the more your opponent puts on the line.
+### Changed
+- Stakes scale with the user's lead.
 
 ## 0.7.0 — 2026-08-21
 
-The division gets a roster. You are no longer one asset against one model — you are one of a thousand the division ranks, reviews, decommissions and replaces.
-
-- **A living roster.** Around a thousand simulated assets, evenly split between women and men with a few synthetics among them, each with a temperament, a training time, rest days, leave, the occasional injury and a career that rises and falls. Every fortnight the division reviews, and those who fall through the floor are decommissioned and replaced.
-- **The decommissioned are the horde.** The two opponents share one world.
-- **The asset board** is the first screen: your row pinned with your rank and movement, the top fifteen with their arrows and status, today's biggest movers, the most recent decommissions, and the next review counting down.
-- **The containment map** replaces it for horde enrolments: you at the centre, every decommissioned asset a dot, closest first.
-- **A ticker of today's movers** runs under the header on every screen.
-- History is deeper than your account: the division has more than a year of it on file before you enrolled.
+### Added
+- Simulated roster of about 1000 assets with temperament, schedule, rest, leave, injuries and careers.
+- Fortnightly review that decommissions and replaces assets below the floor.
+- Decommissioned assets form the horde.
+- Asset board as first screen with own row, top 15, movers, recent decommissions and review countdown.
+- Containment map for horde enrolments showing decommissioned assets by distance.
+- Ticker of daily movers under the header.
+- Simulated division history of more than one year before enrolment.
 
 ## 0.6.0 — 2026-08-21
 
-The competitive layer. The previous release made the screens look right; this one makes it feel like there is someone on the other side who wants you to lose.
-
-- **The ledger.** Every forecast session is a round. Beat the prediction and the point is yours; match or miss it and it is your opponent's. The running score sits under the header on every screen, with your form, your standing, and which weekday belongs to whom.
-- **Your opponent stakes points on its own prediction**, in its own voice. You can counter and make the round worth double either way.
-- **It talks mid-session** — at kilometre marks and on lead changes, never on a timer, with a cooldown and a hard cap per session.
-- **Memos from the division** read your standing back at you as a requirement, not a taunt.
-- **An asset file** on you: one pointed, data-grounded observation per forecast, every line citing a number from your own log.
-- **A direct channel** where everything your opponent has ever said is kept, tagged by what prompted it.
+### Added
+- Ledger: each forecast session is a round, won by beating the prediction; score, form and standing shown under the header.
+- Opponent stakes points on its prediction; a counter doubles the round's value.
+- Mid-session opponent lines at kilometre marks and lead changes, with cooldown and per-session cap.
+- Division memos on standing.
+- Asset file with one data-based observation per forecast.
+- Direct channel archiving all opponent messages, tagged by trigger.
 
 ## 0.5.0 — 2026-08-21
 
-The release that put a face on the app. The whole loop already ran underneath; this pass rebuilt every screen and wired in the two phases that only existed on paper.
+### Added
+- Live divergence: opponent pace and position on the track screen with deviation from the prediction.
+- Debrief comparing forecast and actual pace, distance and finish, with effect on model accuracy.
+- Decommission trial: a single duel against the model's strongest session, with minimum distance.
+- Handoff: a duel win resets the model to a new generation.
+- Direct channel showing all opponent messages.
 
-- **A full console look**, phase by phase: stat tiles, forecast-against-actual grids, trend lines with the review threshold marked, meters, message cards tinted by your opponent's mood, a five-bar phase track.
-- **Live divergence.** The track screen now runs your opponent beside you — its pace, its position, and a card telling you exactly how far off its prediction you are.
-- **The debrief** compares forecast against actual for pace, distance and finish, and shows what the session did to your opponent's accuracy.
-- **The decommission trial.** Once your model gets close enough to predicting you, a single duel opens against its strongest session ever — deliberately rare, with a minimum distance so a sprint cannot count.
-- **The handoff.** Win the duel and the model resets, a new generation starts, and it tells you what it learned from you. Lose and it is at its most hostile.
-- **The direct channel**, showing every line it has ever sent.
-- Setup rebuilt with real selection cards and a preview of how each persona sounds before you commit.
+### Changed
+- Console design on all screens: stat tiles, forecast grids, trend lines, meters, tinted message cards and phase track.
+- Setup uses selection cards and persona previews.
 
 ## 0.4.0 — 2026-08-20
 
-A hardening pass: one shipped crash fixed, several features made actually true, and the plumbing a real release needs.
+### Added
+- Inactivity notice when absence far exceeds the usual rhythm.
+- Message explaining why a short session was not saved.
+- Continuous session saving with recovery after a crash.
+- Settings to rename the opponent, change voice or horde intensity, switch opponent type and erase all data.
+- Deletion of single sessions.
+- Launcher icons for app and preview build.
 
-- **Fixed a crash** that hit indoor mode on a fresh install. Indoor now runs without ever touching location.
-- **Rest days and vacation are real.** They now genuinely freeze your standing, keep your opponent neutral and hold back its notifications. The session still counts — training is training.
-- **Going quiet has consequences.** Disappear for far longer than your own rhythm and your opponent notices, once, and says so.
-- **A short stop tells you why** nothing was saved instead of failing silently.
-- **Pace is honest.** Waiting for a GPS fix and auto-paused stretches no longer inflate it, and a clock change mid-session cannot corrupt it.
-- **A crash mid-session no longer loses the run.** The session is preserved continuously and offered back for recovery.
-- **Settings**: rename your opponent, change its voice or the horde's intensity, switch opponent type, and erase everything with a confirmation.
-- **Delete a single session** from your history.
-- **Proper launcher icons** for the app and the preview build.
-- Notifications open the app when tapped.
+### Changed
+- Rest days and vacation freeze standing, keep the opponent neutral and hold its notifications; sessions still count.
+- Notifications open the app on tap.
+
+### Fixed
+- Crash in indoor mode on fresh install; indoor no longer uses location.
+- GPS wait time and auto-pause no longer inflate pace, and clock changes no longer corrupt it.
 
 ## 0.3.0 — 2026-08-20
 
-- **Zombie horde as a full alternate opponent.** Chosen at setup instead of a rival. No name, no persona — three tiers and non-verbal captions instead of dialogue, with the same maths underneath and different fiction on top.
-- **The preview moved out of the main app** into a separate, standalone build with no database and no permissions, so the real app carries no demo content at all.
-- Fixed a case where reduced-motion settings could break the preview's entire premise, without overriding that setting anywhere it belongs.
+### Added
+- Zombie horde as alternative opponent with three tiers and non-verbal captions.
+
+### Changed
+- Preview moved into a standalone build without database or permissions.
+
+### Fixed
+- Reduced-motion settings no longer break the preview, without overriding the setting elsewhere.
 
 ## 0.2.0 — 2026-08-20
 
-The first real build: a working Android app, not design documents. Setup, forecast, tracking and debrief run end to end on a physical device.
+### Added
+- First Android build with setup, forecast, tracking and debrief running end to end.
+- App named MOMENTUM, with a rival model as core mechanic.
+- Six-phase loop: setup, forecast, live divergence, debrief, decommission trial, generational handoff.
+- Custom opponent name and 17 personas with their own voices.
+- GPS tracking in a foreground service with accuracy filtering and no background location.
+- Indoor tracking without location, using the machine's displayed values.
+- Sessions tagged as verified or self-reported.
+- Rest days and vacation bank with a warning on excessive use.
+- Statistics over 7 days, 30 days or all time, with session history.
+- Notifications including same-day reactions and sparse random pings.
+- Cyberpunk-corporate design with condensed display font, monospace readouts, grid-and-scanline background and status bar.
+- Interactive HTML mockup and design documents.
 
-- **The app is named MOMENTUM**, and the rival model becomes its core mechanic — competition that never depends on anyone else's schedule.
-- **The six-phase loop** designed and built: setup, forecast, live divergence, debrief, decommission trial, generational handoff.
-- **Name your own opponent** at setup, and pick from 17 personas, each with its own voice.
-- **Real GPS tracking** in a visible foreground service, with accuracy filtering and no background-location requirement.
-- **Indoor tracking** that skips location entirely and asks what the machine showed.
-- **Every session is tagged** verified or self-reported, and shown as such.
-- **Rest days and a vacation bank**, with an honest word if you declare too many.
-- **Statistics** over 7 days, 30 days or all time, with a per-session history.
-- **Notifications**, including the same-day reaction when your opponent senses you slipping, and sparse randomised pings so it has a presence between sessions.
-- **Full cyberpunk-corpo chrome** — a condensed display face, monospace readouts, a grid-and-scanline background and a persistent status bar.
-- **An interactive HTML mockup** of the whole loop, and the design documents behind every system.
-- Fixed a real bug found on device: GPS jitter while standing still could produce nonsense pace values and save a garbage session.
+### Fixed
+- GPS jitter while standing still no longer produces invalid pace or saves invalid sessions.
 
 ## 0.1.0 — 2026-08-20
 
-- Project started: a cyberpunk-corpo movement app without generic missions, achievements or leaderboards.
+### Added
+- Project start: a movement app without generic missions, achievements or leaderboards.
